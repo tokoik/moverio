@@ -159,21 +159,32 @@
     <ClCompile Include="C:\libs\ImGui\imgui_tables.cpp" />
     <ClCompile Include="C:\libs\ImGui\imgui_widgets.cpp" />
     <ClCompile Include="C:\libs\ImGui\nfd_win.cpp" />
+    <ClCompile Include="Capture.cpp" />
     <ClCompile Include="Config.cpp" />
-    <ClCompile Include="Draw.cpp" />
+    <ClCompile Include="Expand.cpp" />
+    <ClCompile Include="Scene.cpp" />
     <ClCompile Include="gg.cpp" />
     <ClCompile Include="GgApp.cpp" />
+    <ClCompile Include="Image.cpp" />
     <ClCompile Include="moverio.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
+    <ClCompile Include="Preference.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="CamCv.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="CamImage.h" />
+    <ClInclude Include="Capture.h" />
     <ClInclude Include="Config.h" />
-    <ClInclude Include="Draw.h" />
+    <ClInclude Include="Expand.h" />
+    <ClInclude Include="Scene.h" />
     <ClInclude Include="gg.h" />
     <ClInclude Include="GgApp.h" />
+    <ClInclude Include="Image.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="parseconfig.h" />
+    <ClInclude Include="Preference.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
@@ -183,9 +194,19 @@
     <Image Include="gg.ico" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="dualfisheye.frag" />
+    <None Include="dualfisheye.vert" />
+    <None Include="equidistance.vert" />
+    <None Include="equidistance_up.vert" />
+    <None Include="equirectangular.frag" />
+    <None Include="equirectangular.vert" />
+    <None Include="fixed.vert" />
     <None Include="moverio_config.json" />
+    <None Include="normal.frag" />
     <None Include="simple.frag" />
     <None Include="simple.vert" />
+    <None Include="stereographic.vert" />
+    <None Include="stereographic_up.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -37,7 +37,7 @@ int GgApp::main(int argc, const char* const* argv)
   Menu menu{ config };
 
   // 図形の描画の設定を行う
-  Draw draw{ menu };
+  Scene scene{ menu };
 
   // ビュー変換行列を設定する
   const GgMatrix mv{ ggLookat(0.0f, 0.0f, 5.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f) };
@@ -49,7 +49,7 @@ int GgApp::main(int argc, const char* const* argv)
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     // メニューを表示する
-    menu.draw();
+    menu.show();
 
     // オブジェクトの回転の変換行列を設定する
     const auto& mr{ window.getRotationMatrix(0) };
@@ -60,8 +60,8 @@ int GgApp::main(int argc, const char* const* argv)
     // 投影変換行列を設定する
     const GgMatrix&& mp{ ggPerspective(0.5f, window.getAspect(), 1.0f, 15.0f) };
 
-    // 図形を描画する
-    draw.draw(mp, mt * mv * mr);
+    // シーンを描画する
+    scene.draw(mp, mt * mv * mr);
 
     // カラーバッファを入れ替えてイベントを取り出す
     window.swapBuffers();

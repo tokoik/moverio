@@ -12,10 +12,11 @@
 //
 Menu::Menu(const Config& config) :
   defaults{ config },
-  settings{ config },
+  config{ config },
   model{ std::make_unique<GgSimpleObj>(config.model, true) },
   light{ std::make_unique<GgSimpleShader::LightBuffer>(config.light) },
-  shader{ std::make_unique<GgSimpleShader>(config.shader) }
+  shader{ std::make_unique<GgSimpleShader>(config.shader) },
+  device{ 0 }
 {
 #if defined(IMGUI_VERSION)
   //
@@ -71,7 +72,7 @@ bool Menu::getFilePath(std::string& path, const nfdfilteritem_t* filter)
 //
 // 描画する
 //
-void Menu::draw()
+void Menu::show()
 {
 #if defined(IMGUI_VERSION)
   //
@@ -83,16 +84,90 @@ void Menu::draw()
 
   // メニューの表示位置を決定する
   ImGui::SetNextWindowPos(ImVec2(4, 4), ImGuiCond_Once);
-  ImGui::SetNextWindowSize(ImVec2(320, 98), ImGuiCond_Once);
+  //ImGui::SetNextWindowSize(ImVec2(320, 98), ImGuiCond_Once);
 
   // メニュー表示開始
   ImGui::Begin(u8"コントロールパネル");
 
   // 光源
-  if (ImGui::SliderFloat3(u8"光源位置", settings.light.position.data(), -10.0f, 10.0f, "%.2f"))
-    light->loadPosition(settings.light.position);
-  if (ImGui::ColorEdit3(u8"光源色", settings.light.diffuse.data(), ImGuiColorEditFlags_Float))
-    light->loadDiffuse(settings.light.diffuse);
+  if (ImGui::SliderFloat3(u8"光源位置", config.light.position.data(), -10.0f, 10.0f, "%.2f"))
+    light->loadPosition(config.light.position);
+  if (ImGui::ColorEdit3(u8"光源色", config.light.diffuse.data(), ImGuiColorEditFlags_Float))
+    light->loadDiffuse(config.light.diffuse);
+
+  //　以下は「開始」ボタンで反映
+  ImGui::Separator();
+  ImGui::Text("%s", u8"以下の変更は [開始] で反映します");
+
+  // バックエンドを選択する
+  if (ImGui::BeginCombo(u8"バックエンド", capture.getApiName().c_str()))
+  {
+    // すべてのバックエンドについて
+    for (const auto& [api, name] : capture.getApiList())
+    {
+      // 設定を（それが現在の設定ならハイライトして）コンボボックスに表示する
+      if (ImGui::Selectable(name.c_str(), capture.getApi() == api))
+      {
+        // 表示した設定が選択されていたらそれを現在の選択とする
+        capture.selectApi(api);
+
+        // この選択を次にコンボボックスを開いたときのデフォルトにしておく
+        ImGui::SetItemDefaultFocus();
+      }
+    }
+    ImGui::EndCombo();
+  }
+
+  // コーデックを選択する
+  if (ImGui::BeginCombo(u8"コーデック", capture.getCodecString().c_str()))
+  {
+    // すべてのコーデックについて
+    for (int i = 0; i < static_cast<int>(capture.getCodecList().size()); ++i)
+    {
+      // 設定を（それが現在の設定ならハイライトして）コンボボックスに表示する
+      const auto& codec{ capture.getCodecList()[i] };
+      if (ImGui::Selectable(capture.getCodecString(codec).c_str(), capture.compareCodec(codec)))
+      {
+        // 表示した設定が選択されていたらそれを現在の選択とする
+        capture.selectCodec(i);
+
+        // この選択を次にコンボボックスを開いたときのデフォルトにしておく
+        ImGui::SetItemDefaultFocus();
+      }
+    }
+    ImGui::EndCombo();
+  }
+
+  // デバイスが存在すれば
+  if (capture.getDeviceList().size() > 0)
+  {
+    // デバイスの選択コンボボックス
+    if (ImGui::BeginCombo(u8"カメラ", capture.getDeviceName().c_str()))
+    {
+      // すべてのデバイスについて
+      for (int device = 0; device < static_cast<int>(capture.getDeviceList().size()); ++device)
+      {
+        // 設定を（それが現在の設定ならハイライトして）コンボボックスに表示する
+        if (ImGui::Selectable(capture.getDeviceList()[device].c_str(), capture.getDevice() == device))
+        {
+          // 表示した設定が選択されていたらそれを現在の選択とする
+          capture.selectDevice(device);
+
+          // この選択を次にコンボボックスを開いたときのデフォルトにしておく
+          ImGui::SetItemDefaultFocus();
+        }
+      }
+      ImGui::EndCombo();
+    }
+  }
+  else
+  {
+    // 使えるデバイスがない
+    ImGui::TextColored(ImVec4(1.0f, 0.2f, 0.0f, 1.0f), "%s", u8"デバイスが見つかりません");
+  }
+
+  // デバイス設定の変更
+  //if (ImGui::Button(u8"開始")) capture.start();
 
   // メニュー表示終了
   ImGui::End();

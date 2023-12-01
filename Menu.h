@@ -5,11 +5,14 @@
 ///
 /// @file
 /// @author Kohe Tokoi
-/// @date November 15, 2022
+/// @date November 30, 2023
 ///
 
 // 構成データ
 #include "Config.h"
+
+// 映像入力
+#include "Capture.h"
 
 // ファイルダイアログ
 #include "nfd.h"
@@ -19,14 +22,17 @@
 ///
 class Menu
 {
-  // 図形の描画クラスから参照する
-  friend class Draw;
+  // イメージの描画クラスから参照する
+  friend class Image;
+
+  // シーンの描画クラスから参照する
+  friend class Scene;
 
   // オリジナルの構成データ
   const Config& defaults;
 
   // 構成データのコピー
-  Config settings;
+  Config config;
 
   // CAD データ
   std::unique_ptr<const GgSimpleObj> model;
@@ -39,6 +45,12 @@ class Menu
 
   // ファイルパスを取得する
   bool getFilePath(std::string& path, const nfdfilteritem_t* filter);
+
+  // 映像入力
+  Capture capture;
+
+  // 選択中のキャプチャデバイス番号
+  int device;
 
 public:
 
@@ -59,7 +71,7 @@ public:
   Menu& operator=(const Menu& menu) = delete;
 
   ///
-  /// 描画する
+  /// メニューを表示する
   ///
-  void draw();
+  void show();
 };

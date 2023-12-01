@@ -1,16 +1,16 @@
 ﻿///
-/// 図形の描画クラスの実装
+/// シーンの描画クラスの実装
 ///
 /// @file
 /// @author Kohe Tokoi
 /// @date November 15, 2022
 ///
-#include "Draw.h"
+#include "Scene.h"
 
 //
 // コンストラクタ
 //
-Draw::Draw(const Menu& menu) :
+Scene::Scene(const Menu& menu) :
   light{ *menu.light.get() },
   model{ *menu.model.get() },
   shader{ *menu.shader.get() }
@@ -26,14 +26,14 @@ Draw::Draw(const Menu& menu) :
 //
 // デストラクタ
 //
-Draw::~Draw()
+Scene::~Scene()
 {
 }
 
 //
 // 描画する
 //
-void Draw::draw(const GgMatrix& mp, const GgMatrix& mv) const
+void Scene::draw(const GgMatrix& mp, const GgMatrix& mv) const
 {
   // シェーダプログラムを指定する
   shader.use(mp, mv, light);

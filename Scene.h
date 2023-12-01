@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 ///
-/// 図形の描画クラスの定義
+/// シーンの描画クラスの定義
 ///
 /// @file
 /// @author Kohe Tokoi
@@ -12,9 +12,9 @@
 #include "Menu.h"
 
 ///
-/// 図形の描画クラス
+/// シーンの描画クラス
 ///
-class Draw
+class Scene
 {
   // 光源
   const GgSimpleShader::LightBuffer& light;
@@ -30,15 +30,15 @@ public:
   ///
   /// コンストラクタ
   ///
-  Draw(const Menu& menu);
+  Scene(const Menu& menu);
 
   ///
   /// デストラクタ
   ///
-  virtual ~Draw();
+  virtual ~Scene();
 
   ///
-  /// 描画する
+  /// シーンを描画する
   ///
   void draw(const GgMatrix& mp, const GgMatrix& mv) const;
 };
